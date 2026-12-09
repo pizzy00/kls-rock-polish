@@ -1,4 +1,4 @@
-"""package_release.py: Builds clean v1.0.0 release zips, SHA256SUMS, and platform drafts."""
+"""package_release.py: Builds clean v1.0.1 release zips, SHA256SUMS, and platform drafts."""
 import hashlib
 import shutil
 import zipfile
@@ -8,28 +8,26 @@ ROOT = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish")
 OUT_MOD = ROOT / "out" / "KlsRockPolish"
 REL = ROOT / "release"
 DOCS = ROOT / "docs"
-VER = "1.0.0"
+VER = "1.0.1"
 
 REL.mkdir(parents=True, exist_ok=True)
 
-# Copy GPL-3.0 LICENSE from sibling TimeLight mod
 src_lic = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\timelight-bounce\LICENSE")
 if src_lic.is_file() and not (ROOT / "LICENSE").is_file():
     shutil.copy2(src_lic, ROOT / "LICENSE")
 
-# Copy hero thumbnail into release/
 shutil.copy2(DOCS / "kls_rock_polish_hero.jpg", REL / "kls_rock_polish_hero.jpg")
 
-# 1. Build main mod zip: KlsRockPolish-1.0.0.zip (extracts to KlsRockPolish/...)
-main_zip = REL / f"KlsRockPolish-{VER}.zip"
+# 1. Build main mod zip: TimeLightRockPolish-1.0.1.zip (extracts to KlsRockPolish/ for save compatibility)
+main_zip = REL / f"TimeLightRockPolish-{VER}.zip"
 with zipfile.ZipFile(main_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
     for p in sorted(OUT_MOD.rglob("*")):
         if p.is_file():
             arc = "KlsRockPolish/" + str(p.relative_to(OUT_MOD)).replace("\\", "/")
             zf.write(p, arcname=arc)
 
-# 2. Build source zip: KlsRockPolish-1.0.0-source.zip (scripts + docs only, no Kenshi assets)
-src_zip = REL / f"KlsRockPolish-{VER}-source.zip"
+# 2. Build source zip
+src_zip = REL / f"TimeLightRockPolish-{VER}-source.zip"
 SRC_FILES = [
     "README.md",
     "CHANGELOG.md",
@@ -50,10 +48,12 @@ with zipfile.ZipFile(src_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslev
         if p.is_file():
             zf.write(p, arcname=f"kls-rock-polish-{VER}/{rel_f}")
 
+
 def sha256_file(p: Path) -> str:
     h = hashlib.sha256()
     h.update(p.read_bytes())
     return h.hexdigest()
+
 
 s_main = sha256_file(main_zip)
 s_src = sha256_file(src_zip)
@@ -67,20 +67,19 @@ s_mod = sha256_file(OUT_MOD / "KlsRockPolish.mod")
 )
 
 (REL / "RELEASE_NOTES.md").write_text(
-    f"""KLS Rock & Boulder Polish {VER} for **stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.27.x)**: replaces 40 ultra-low-poly, textureless small and medium boulder meshes with sculpted, UV-unwrapped rock geometry and converts 84 `TERRAIN` and `TRIPLANAR` `FoliageMesh` records to clean single-stone `UV_MAPPED` materials with full tangent-space normal maps.
+    f"""TimeLight Rock & Boulder Polish {VER} for **stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.27.x)**: fixes 40 textureless small and medium boulders with welded smooth normals, clean cylindrical-plus-cap UVs at ~1.01x vanilla triangle count, and 84 non-striped single-stone `UV_MAPPED` materials with full tangent-space normal maps.
 
-![KLS Rock & Boulder Polish Before and After](https://raw.githubusercontent.com/pizzy00/kls-rock-polish/main/docs/kls_rock_polish_hero.jpg)
+![TimeLight Rock & Boulder Polish Before and After](https://raw.githubusercontent.com/pizzy00/kls-rock-polish/main/docs/kls_rock_polish_hero.jpg)
 
-### Highlights
-- **40 Sculpted Rock Meshes (`3,112 -> 25,676` tris):** Upgrades `Bouldersmall15/18/19/20/21`, `Boulder01..07/11/12/14/16/17`, `Boulderbig08/09/10/13`, `FlatSlab01..06`, `SmoothBoulder01..06`, `GreenGlass01..05`, `Rock_LowPoly`, and `Rock_Round` with shape-matched geological sculpting and original bounds preserved.
-- **Shape-Following Cylindrical + Flat-Cap UVs:** Eliminates harsh box-cut seams and pole pinching so rock grain and bedding lines wrap naturally around every boulder with smooth normals, tangents, and binormals.
-- **84 Clean Material Overrides (`KlsRockPolish.mod`):** Replaces macro-stretched `TERRAIN` (1 tile per 1,667 units) and `TRIPLANAR` (no normal maps in Meitou) small boulders with calm `0.72` to `0.95` tiling and clean single-stone vanilla diffuse + normal maps.
-- **Zero Extra Texture VRAM & Zero Conflicts:** Reuses vanilla Kenshi textures (automatically benefits from hi-res packs like `KlsHiResTextures`), ~1.18 MB total, verified `40/40` meshes and `84/84` records in MeitouClient 0.26.2 with 0 overlaps across a 112-mod load order.
+### What's New in 1.0.1 (Community Feedback Update)
+- **8x Lower Poly Count (`25,676 -> 3,140` total tris, ~1.01x vanilla):** 39 of 40 meshes now keep their exact 1.0x vanilla triangle count using welded smooth vertex normals and tangent-space normal maps; only the 10-triangle `Bouldersmall15` is subdivided once (`10 -> 40` tris, down from 640 tris). Zip size dropped from 899 KB to ~195 KB.
+- **No More Striped Dry-Mud Look on Dark Boulders:** Replaced the striped `Akakus_Purple_Rocks`, `Akakus_NewRockFaces`, and `WavySedimentaryDARK` textures on dark small boulders and dune rocks (`ContourStones`, `Bouldersmall15..21`, `AkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) with non-striped `Darkstone_Floor_DIF` and `SeaCliff_MeltLoop_DIF` paired with `ScarredRock_NML`.
+- **Save-Compatible Update:** Keeps the `KlsRockPolish` folder and `KlsRockPolish.mod` filename unchanged for drop-in replacement on existing saves.
 
 ### Install
 1. Download **{main_zip.name}** below.
 2. Extract the `KlsRockPolish` folder into your Kenshi `mods` directory (`mods/KlsRockPolish/KlsRockPolish.mod`).
-3. Enable **KLS Textureless Rock & Boulder Polish** in the Kenshi or MeitouClient launcher.
+3. Enable **TimeLight Rock & Boulder Polish** in the Kenshi or MeitouClient launcher.
 
 SHA-256:
 - `{main_zip.name}`: `{s_main}`
@@ -91,32 +90,31 @@ SHA-256:
 )
 
 (REL / "discord-rock-polish-announce.txt").write_text(
-    """**KLS Rock & Boulder Polish v1.0.0** is out for **both stock Kenshi and MeitouClient**!
+    """**TimeLight Rock & Boulder Polish v1.0.1** is live for **both stock Kenshi and MeitouClient** (updated directly from community feedback)!
 
-Fixes the smooth, rough low-poly textureless small and medium boulders scattered across Kenshi's biomes:
-- **40 sculpted Ogre 1.8 rock meshes** (`Bouldersmall`, `Boulder`, `Boulderbig`, `FlatSlab`, `SmoothBoulder`, `GreenGlass`, `Rock_LowPoly`, `Rock_Round`), upgraded from 10 to 52 triangles up to ~440 to 832 triangles with shape-matched geological sculpting and continuous cylindrical + cap UVs.
-- **84 clean `UV_MAPPED` material overrides** (`KlsRockPolish.mod`), replacing macro-stretched `TERRAIN` and `TRIPLANAR` boulders with natural single-stone grain and full tangent-space normal maps.
-- **Virtually zero performance hit:** ~1.18 MB total, 0 MB extra texture VRAM (reuses vanilla or hi-res rock textures), and lighter per-pixel shading than triplanar/terrain blending.
+What changed in v1.0.1:
+- **~1.01x vanilla poly count (`3,112 -> 3,140` total tris across all 40 meshes):** Cut triangle counts by 8x compared to v1.0.0. 39 of 40 rocks stay at their exact 1.0x vanilla triangle count using welded smooth normals + clean cylindrical/cap UVs, and only the 10-tri `Bouldersmall15` gets a single 10 -> 40 tri pass.
+- **Fixed striped dry-mud look on dark boulders:** Replaced striped `Akakus` and `WavySedimentaryDARK` rock textures on dark stones and dune boulders with natural, non-striped `Darkstone_Floor` and dark basalt (`SeaCliff_MeltLoop`) + `ScarredRock` normal maps.
+- **Zero extra texture VRAM & lighter shading:** ~195 KB zipped, 0 external dependencies, and standard `UV_MAPPED` shading uses fewer texture fetches per pixel than vanilla triplanar/terrain rocks.
 
-Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.0>
+Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.1>
 More show mods: <https://beepistoostrong.com/mods.html>
 """,
     encoding="utf-8",
 )
 
 (REL / "nexus-page-rock-polish.txt").write_text(
-    f"""NEXUS MODS PAGE DRAFT: KLS Rock & Boulder Polish {VER}
-=====================================================
+    f"""NEXUS MODS PAGE DRAFT: TimeLight Rock & Boulder Polish {VER}
+===========================================================
 Account: BeepIsTooStrong
 Game: Kenshi
-Name: KLS Textureless Rock and Boulder Polish
+Name: TimeLight Rock and Boulder Polish
 Version: {VER}
 Category: Visuals and Graphics (or Models and Textures)
-Summary (one line): Replaces 40 low-poly, textureless small and medium boulders with cleanly sculpted, UV-unwrapped rock meshes and 84 normal-mapped stone materials (works on stock Kenshi and MeitouClient).
+Summary (one line): Fixes 40 textureless small and medium boulders with welded smooth normals, clean UVs at ~1.01x vanilla triangle count, and 84 non-striped normal-mapped stone materials (stock Kenshi & MeitouClient).
 Tags: Visuals and Graphics, Models and Textures, Environment, Immersion, Bug Fixes
 Requirements: Stock Kenshi or MeitouClient (no other mod dependencies)
 Permissions: GPL-3.0-or-later (generator source included). Uses vanilla Kenshi textures.
-Generative AI disclosure: Tick "AI-Generated, mod page descriptions/media" if applicable.
 
 Files to upload (from kls-rock-polish/release/):
 - Main file: {main_zip.name}
@@ -126,21 +124,15 @@ Files to upload (from kls-rock-polish/release/):
 
 --- BBCODE DESCRIPTION ---
 
-[size=5][b]KLS Textureless Rock & Boulder Polish[/b][/size]
-Fixes the smooth, blocky, textureless small and medium boulders scattered across Kenshi's wasteland. Works on [b]both stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.27.x)[/b] with zero extra texture VRAM and zero dependencies.
-
-[size=4][b]What Causes Textureless Rocks in Vanilla Kenshi?[/b][/size]
-[list]
-[*]Dozens of small and medium boulder [i]FoliageMesh[/i] records across 37 to 45 biomes use [i]TERRAIN[/i] or [i]TRIPLANAR[/i] mapping with cliff-scale tiling (1 texture repeat per 100 to 1,667 world units), stretching just a few texels across an entire rock and skipping normal maps on triplanar meshes in MeitouClient.
-[*]Many of these boulders are 10 to 52 triangle blocks, and [i]FlatSlab[/i], [i]SmoothBoulder[/i], and [i]GreenGlass[/i] ship with no UVs at all.
-[/list]
+[size=5][b]TimeLight Rock & Boulder Polish[/b][/size]
+Fixes the smooth, blocky, textureless small and medium boulders scattered across Kenshi's wasteland without inflating poly counts. Works on [b]both stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.27.x)[/b] with zero extra texture VRAM and zero dependencies.
 
 [size=4][b]What This Mod Fixes[/b][/size]
 [list]
-[*][b]40 Sculpted Ogre 1.8 Rock Meshes:[/b] Upgrades [i]Bouldersmall15..21[/i], [i]Boulder01..17[/i], [i]Boulderbig08..13[/i], [i]FlatSlab01..06[/i], [i]SmoothBoulder01..06[/i], [i]GreenGlass01..05[/i], [i]Rock_LowPoly[/i], and [i]Rock_Round[/i] with restrained shape-matched sculpting, continuous cylindrical-side plus flat-cap UVs, smooth normals, tangents, and binormals (original bounds and origins preserved).
-[*][b]84 Clean UV-Mapped Material Overrides:[/b] Converts affected small and medium boulder records to [i]UV_MAPPED[/i] with calm 0.72x to 0.95x rock grain scale, matte stone specular, and clean single-stone vanilla diffuse + normal maps.
+[*][b]40 Smooth-Normal UV Rock Meshes (~1.01x Vanilla Poly Count):[/b] Upgrades [i]Bouldersmall15..21[/i], [i]Boulder01..17[/i], [i]Boulderbig08..13[/i], [i]FlatSlab01..06[/i], [i]SmoothBoulder01..06[/i], [i]GreenGlass01..05[/i], [i]Rock_LowPoly[/i], and [i]Rock_Round[/i] with welded smooth normals, continuous cylindrical-side plus flat-cap UVs, and full tangents/binormals. 39 of 40 meshes stay at exact 1.0x vanilla triangle count; only the 10-tri [i]Bouldersmall15[/i] is subdivided once to 40 tris (3,112 -> 3,140 total tris).
+[*][b]84 Clean Non-Striped Stone Materials:[/b] Converts macro-stretched [i]TERRAIN[/i] (1 tile per 1,667 units) and [i]TRIPLANAR[/i] small boulders to [i]UV_MAPPED[/i] with calm 0.72x to 0.95x rock grain scale and clean vanilla single-stone diffuse + normal maps (no striped dry-mud or cobble-pile patterns).
 [*][b]Large Cliff Formations Untouched:[/b] Massive terrain-scale cliffs and mesas remain in [i]TERRAIN[/i] mode so they keep blending smoothly into biome hills.
-[*][b]Virtually Zero Performance Hit:[/b] Only ~1.18 MB total, 0 MB extra texture VRAM, automatically benefits from any hi-res rock texture pack, and uses lighter per-pixel shading than triplanar or terrain-blended foliage.
+[*][b]Virtually Zero Performance Hit:[/b] ~195 KB zipped, 0 MB extra texture VRAM, automatically benefits from any hi-res rock texture pack, and uses lighter per-pixel shading than triplanar or terrain-blended foliage.
 [/list]
 
 [size=4][b]Install[/b][/size]
@@ -157,15 +149,15 @@ Built by the Kenshi Live Show team (@BeepIsTooStrong). Feedback and bug reports 
 )
 
 (REL / "workshop-rock-polish-desc.txt").write_text(
-    """[h1]KLS Textureless Rock & Boulder Polish[/h1]
-Replaces Kenshi's rough, low-poly, textureless small and medium boulders with cleanly sculpted, UV-unwrapped rock meshes and 84 normal-mapped single-stone materials.
+    """[h1]TimeLight Rock & Boulder Polish[/h1]
+Fixes Kenshi's rough, textureless small and medium boulders with welded smooth normals, clean cylindrical-plus-cap UVs at ~1.01x vanilla triangle count, and 84 non-striped normal-mapped stone materials.
 
-[b]Works on both stock Kenshi and MeitouClient.[/b] Only ~1.18 MB, zero extra texture VRAM, and zero external mod dependencies.
+[b]Works on both stock Kenshi and MeitouClient.[/b] Only ~195 KB, zero extra texture VRAM, and zero external mod dependencies.
 
 [h2]What It Fixes[/h2]
 [list]
-[*][b]40 Sculpted Rock Meshes:[/b] Upgrades Bouldersmall15..21, Boulder01..17, Boulderbig08..13, FlatSlab01..06, SmoothBoulder01..06, GreenGlass01..05, Rock_LowPoly, and Rock_Round from 10-52 tri blocks into clean, shape-matched stone meshes with smooth normals, tangents, binormals, and continuous cylindrical + cap UVs.
-[*][b]84 Clean UV-Mapped Materials:[/b] Fixes macro-stretched TERRAIN (1 tile per 1,667 units) and TRIPLANAR small boulders across 37-45 biomes with natural stone scale and full tangent-space normal maps.
+[*][b]40 Smooth-Normal UV Meshes (~1.01x Vanilla Tris):[/b] 39 of 40 rock meshes stay at their exact 1.0x vanilla triangle count with welded smooth normals, clean UVs, and tangents/binormals; only the 10-tri Bouldersmall15 is subdivided once to 40 tris (3,112 -> 3,140 total tris).
+[*][b]84 Clean Non-Striped Stone Materials:[/b] Fixes macro-stretched TERRAIN (1 tile per 1,667 units) and TRIPLANAR small boulders across 37-45 biomes with natural single-stone scale and full tangent-space normal maps.
 [*][b]Large Cliffs Preserved:[/b] Massive terrain-scale cliffs and mesas stay in TERRAIN mode so they blend naturally into biome slopes.
 [*][b]Zero Performance Hit:[/b] Reuses existing vanilla (or your installed hi-res) rock textures with lighter per-pixel shading than triplanar/terrain foliage.
 [/list]

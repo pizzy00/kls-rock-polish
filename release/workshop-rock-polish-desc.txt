@@ -1,12 +1,12 @@
-[h1]KLS Textureless Rock & Boulder Polish[/h1]
-Replaces Kenshi's rough, low-poly, textureless small and medium boulders with cleanly sculpted, UV-unwrapped rock meshes and 84 normal-mapped single-stone materials.
+[h1]TimeLight Rock & Boulder Polish[/h1]
+Fixes Kenshi's rough, textureless small and medium boulders with welded smooth normals, clean cylindrical-plus-cap UVs at ~1.01x vanilla triangle count, and 84 non-striped normal-mapped stone materials.
 
-[b]Works on both stock Kenshi and MeitouClient.[/b] Only ~1.18 MB, zero extra texture VRAM, and zero external mod dependencies.
+[b]Works on both stock Kenshi and MeitouClient.[/b] Only ~195 KB, zero extra texture VRAM, and zero external mod dependencies.
 
 [h2]What It Fixes[/h2]
 [list]
-[*][b]40 Sculpted Rock Meshes:[/b] Upgrades Bouldersmall15..21, Boulder01..17, Boulderbig08..13, FlatSlab01..06, SmoothBoulder01..06, GreenGlass01..05, Rock_LowPoly, and Rock_Round from 10-52 tri blocks into clean, shape-matched stone meshes with smooth normals, tangents, binormals, and continuous cylindrical + cap UVs.
-[*][b]84 Clean UV-Mapped Materials:[/b] Fixes macro-stretched TERRAIN (1 tile per 1,667 units) and TRIPLANAR small boulders across 37-45 biomes with natural stone scale and full tangent-space normal maps.
+[*][b]40 Smooth-Normal UV Meshes (~1.01x Vanilla Tris):[/b] 39 of 40 rock meshes stay at their exact 1.0x vanilla triangle count with welded smooth normals, clean UVs, and tangents/binormals; only the 10-tri Bouldersmall15 is subdivided once to 40 tris (3,112 -> 3,140 total tris).
+[*][b]84 Clean Non-Striped Stone Materials:[/b] Fixes macro-stretched TERRAIN (1 tile per 1,667 units) and TRIPLANAR small boulders across 37-45 biomes with natural single-stone scale and full tangent-space normal maps.
 [*][b]Large Cliffs Preserved:[/b] Massive terrain-scale cliffs and mesas stay in TERRAIN mode so they blend naturally into biome slopes.
 [*][b]Zero Performance Hit:[/b] Reuses existing vanilla (or your installed hi-res) rock textures with lighter per-pixel shading than triplanar/terrain foliage.
 [/list]

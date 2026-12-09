@@ -61,31 +61,31 @@ def main():
 
     draw.rectangle([0, 0, W, 94], fill=(12, 14, 18))
     draw.line([0, 94, W, 94], fill=(214, 146, 56), width=2)
-    draw.text((34, 14), "KLS ROCK & BOULDER POLISH", font=f_title, fill=(245, 240, 232))
+    draw.text((34, 14), "TIMELIGHT ROCK & BOULDER POLISH", font=f_title, fill=(245, 240, 232))
     draw.text(
         (36, 60),
-        "40 Sculpted Ogre Meshes  |  84 Clean UV Materials  |  Vanilla Kenshi & MeitouClient",
+        "40 Smooth-Normal UV Meshes (~1.01x Vanilla Tris)  |  84 Clean Stone Materials  |  Vanilla Kenshi & Meitou",
         font=f_sub,
         fill=(214, 166, 94),
     )
 
-    # Column headers: LEFT = BEFORE (Vanilla), RIGHT = AFTER (KlsRockPolish)
+    # Column headers: LEFT = BEFORE (Vanilla), RIGHT = AFTER (TimeLight)
     hdr_y = 108
     draw.rounded_rectangle([28, hdr_y, 620, hdr_y + 40], radius=6, fill=(58, 26, 26), outline=(185, 78, 72), width=2)
     draw.text((140, hdr_y + 6), "BEFORE: Vanilla Textureless Blocks", font=f_badge, fill=(255, 168, 160))
 
     draw.rounded_rectangle([660, hdr_y, 1252, hdr_y + 40], radius=6, fill=(22, 52, 34), outline=(78, 195, 118), width=2)
-    draw.text((772, hdr_y + 6), "AFTER: KlsRockPolish (Sculpted + UV)", font=f_badge, fill=(152, 255, 182))
+    draw.text((735, hdr_y + 6), "AFTER: TimeLight Rock Polish (Smooth + UV)", font=f_badge, fill=(152, 255, 182))
 
     # Center gold divider
     draw.line([W // 2, 108, W // 2, H - 24], fill=(214, 146, 56), width=3)
 
     # 4 strongest rock pairs in a 2x2 grid on each side (Left 2x2 = Before, Right 2x2 = After)
     HERO_ROCKS = [
-        ("Boulder04.mesh", "Landtexture_Rocksurface01_DIF.dds", "ScarredRock_NML.dds", 0.88, "Boulder04 (48 -> 768 tris)"),
-        ("FlatSlab01.mesh", "Bedded_Sandstone_DIF.dds", "Bedded_Sandstone_NML.dds", 0.72, "FlatSlab01 (52 -> 832 tris)"),
-        ("Bouldersmall15.mesh", "Akakus_Purple_Rocks_DIF.dds", "PlainSandstoneLoop_NML.dds", 0.72, "Bouldersmall15 (10 -> 640 tris)"),
-        ("Boulderbig08.mesh", "ScarredRock_DIF.dds", "ScarredRock_NML.dds", 0.95, "Boulderbig08 (112 -> 440 tris)"),
+        ("Boulder04.mesh", "Landtexture_Rocksurface01_DIF.dds", "ScarredRock_NML.dds", 0.88, "Boulder04 (48 tris, 1x)"),
+        ("FlatSlab01.mesh", "Bedded_Sandstone_DIF.dds", "Bedded_Sandstone_NML.dds", 0.72, "FlatSlab01 (52 tris, 1x)"),
+        ("Bouldersmall15.mesh", "Darkstone_Floor_DIF.dds", "ScarredRock_NML.dds", 0.85, "Bouldersmall15 (10 -> 40 tris)"),
+        ("Boulderbig08.mesh", "ScarredRock_DIF.dds", "ScarredRock_NML.dds", 0.95, "Boulderbig08 (110 tris, 1x)"),
     ]
 
     cell_w, cell_h = 286, 254

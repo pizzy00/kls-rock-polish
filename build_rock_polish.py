@@ -36,61 +36,66 @@ import kenshi_mod_inspector as K
 DATA = Path(r"G:\SteamLibrary\steamapps\common\Kenshi\data")
 OUT_MOD = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish\out\KlsRockPolish")
 
-# Shape-matched sculpting recipes for all 40 low-poly / textureless small & medium rock meshes.
+# Low-poly friendly recipes for all 40 textureless small & medium rock meshes.
+# 39 of 40 meshes stay at 1.0x vanilla triangle count (0 subdivisions) with welded smooth normals,
+# clean cylindrical+cap UVs, and full Lengyel tangents/binormals. Only the 10-tri Bouldersmall15
+# gets 1 subdivision (10 -> 40 tris, matching Bouldersmall18..21) so total poly count stays ~1.01x vanilla.
 # (mesh_filename -> (subdiv_rounds, smooth_iters, smooth_lambda, crag_amp, strata_amp, flat_top))
 MESH_RECIPES: dict[str, tuple[int, int, float, float, float, bool]] = {
-    # Small fieldstones / contour stones (10-48 tris -> 640-768 tris): crisp weathered planes
-    "Bouldersmall15.mesh": (3, 2, 0.34, 0.030, 0.010, False),  # 10 tris * 64 = 640 tris
-    "Bouldersmall18.mesh": (2, 2, 0.30, 0.026, 0.009, False),  # 42 tris * 16 = 672 tris
-    "Bouldersmall19.mesh": (2, 2, 0.30, 0.026, 0.009, False),  # 46 tris * 16 = 736 tris
-    "Bouldersmall20.mesh": (2, 2, 0.30, 0.026, 0.009, False),  # 48 tris * 16 = 768 tris
-    "Bouldersmall21.mesh": (2, 2, 0.30, 0.026, 0.009, False),  # 48 tris * 16 = 768 tris
-    # Standard boulders used in 37 biomes (38-48 tris -> 608-768 tris): broad solid stone faces
-    "Boulder01.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder02.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder03.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder04.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder05.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder06.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder07.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder11.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder12.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder14.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder16.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    "Boulder17.mesh": (2, 2, 0.28, 0.030, 0.012, False),
-    # Larger medium boulders used in 26 biomes (112-196 tris -> 440-784 tris): solid weathered mass
-    "Boulderbig08.mesh": (1, 1, 0.24, 0.024, 0.011, False),
-    "Boulderbig09.mesh": (1, 1, 0.24, 0.024, 0.011, False),
-    "Boulderbig10.mesh": (1, 1, 0.24, 0.024, 0.011, False),
-    "Boulderbig13.mesh": (1, 1, 0.24, 0.024, 0.011, False),
-    # Flat slabs used in 9 biomes (32-52 tris, NO UVs -> 512-832 tris): preserve flat top, strata on edges
-    "FlatSlab01.mesh": (2, 1, 0.14, 0.018, 0.016, True),
-    "FlatSlab02.mesh": (2, 1, 0.14, 0.018, 0.016, True),
-    "FlatSlab03.mesh": (2, 1, 0.14, 0.018, 0.016, True),
-    "FlatSlab04.mesh": (2, 1, 0.14, 0.018, 0.016, True),
-    "FlatSlab05.mesh": (2, 1, 0.14, 0.018, 0.016, True),
-    "FlatSlab06.mesh": (2, 1, 0.14, 0.018, 0.016, True),
-    # Smooth boulders in ForestLand (96-162 tris, NO UVs -> 384-648 tris): genuinely smooth worn stone
-    "SmoothBoulder01.mesh": (1, 3, 0.38, 0.011, 0.000, False),
-    "SmoothBoulder02.mesh": (1, 3, 0.38, 0.011, 0.000, False),
-    "SmoothBoulder03.mesh": (1, 3, 0.38, 0.011, 0.000, False),
-    "SmoothBoulder04.mesh": (1, 3, 0.38, 0.011, 0.000, False),
-    "SmoothBoulder05.mesh": (1, 3, 0.38, 0.011, 0.000, False),
-    "SmoothBoulder06.mesh": (1, 3, 0.38, 0.011, 0.000, False),
-    # GreenGlass shards (35-95 tris, NO UVs -> crisp faceted crystalline planes, minimal distortion)
-    "GreenGlass01.mesh": (2, 0, 0.00, 0.008, 0.000, False),
-    "GreenGlass02.mesh": (1, 0, 0.00, 0.008, 0.000, False),
-    "GreenGlass03.mesh": (1, 0, 0.00, 0.008, 0.000, False),
-    "GreenGlass04.mesh": (1, 0, 0.00, 0.008, 0.000, False),
-    "GreenGlass05.mesh": (1, 0, 0.00, 0.008, 0.000, False),
-    # Legacy foliage/rocks low-poly rocks (90 tris -> 360 tris)
-    "Rock_LowPoly.mesh": (1, 2, 0.28, 0.026, 0.010, False),
-    "Rock_Round.mesh": (1, 3, 0.36, 0.014, 0.000, False),
+    # Small fieldstones / contour stones (40-48 tris)
+    "Bouldersmall15.mesh": (1, 1, 0.26, 0.015, 0.000, False),  # 10 -> 40 tris (4x)
+    "Bouldersmall18.mesh": (0, 0, 0.00, 0.000, 0.000, False),  # 42 tris (1x)
+    "Bouldersmall19.mesh": (0, 0, 0.00, 0.000, 0.000, False),  # 46 tris (1x)
+    "Bouldersmall20.mesh": (0, 0, 0.00, 0.000, 0.000, False),  # 48 tris (1x)
+    "Bouldersmall21.mesh": (0, 0, 0.00, 0.000, 0.000, False),  # 48 tris (1x)
+    # Standard boulders used in 37 biomes (38-48 tris, 1x vanilla)
+    "Boulder01.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder02.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder03.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder04.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder05.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder06.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder07.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder11.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder12.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder14.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder16.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulder17.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    # Larger medium boulders used in 26 biomes (112-196 tris, 1x vanilla)
+    "Boulderbig08.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulderbig09.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulderbig10.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Boulderbig13.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    # Flat slabs used in 9 biomes (32-52 tris, 1x vanilla + clean UVs)
+    "FlatSlab01.mesh": (0, 0, 0.00, 0.000, 0.000, True),
+    "FlatSlab02.mesh": (0, 0, 0.00, 0.000, 0.000, True),
+    "FlatSlab03.mesh": (0, 0, 0.00, 0.000, 0.000, True),
+    "FlatSlab04.mesh": (0, 0, 0.00, 0.000, 0.000, True),
+    "FlatSlab05.mesh": (0, 0, 0.00, 0.000, 0.000, True),
+    "FlatSlab06.mesh": (0, 0, 0.00, 0.000, 0.000, True),
+    # Smooth boulders in ForestLand (96-162 tris, 1x vanilla + gentle smooth + clean UVs)
+    "SmoothBoulder01.mesh": (0, 1, 0.22, 0.000, 0.000, False),
+    "SmoothBoulder02.mesh": (0, 1, 0.22, 0.000, 0.000, False),
+    "SmoothBoulder03.mesh": (0, 1, 0.22, 0.000, 0.000, False),
+    "SmoothBoulder04.mesh": (0, 1, 0.22, 0.000, 0.000, False),
+    "SmoothBoulder05.mesh": (0, 1, 0.22, 0.000, 0.000, False),
+    "SmoothBoulder06.mesh": (0, 1, 0.22, 0.000, 0.000, False),
+    # GreenGlass shards (35-95 tris, 1x vanilla + clean UVs)
+    "GreenGlass01.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "GreenGlass02.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "GreenGlass03.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "GreenGlass04.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "GreenGlass05.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    # Legacy foliage/rocks (90 tris, 1x vanilla + clean UVs)
+    "Rock_LowPoly.mesh": (0, 0, 0.00, 0.000, 0.000, False),
+    "Rock_Round.mesh": (0, 1, 0.20, 0.000, 0.000, False),
 }
 
-# Clean, calm single-stone vanilla Kenshi textures (no noisy rubble/cobble-pile patterns)
+# Clean, calm single-stone vanilla Kenshi textures (no striped mud-crack or cobble-pile patterns)
 TEX_ROOT = r".\data\newland\land\textures"
 EARTH_ROCK_DIF = TEX_ROOT + r"\Landtexture_Rocksurface01_DIF.dds"
+DARKSTONE_DIF = TEX_ROOT + r"\Darkstone_Floor_DIF.dds"
+BASALT_DARK_DIF = TEX_ROOT + r"\SeaCliff_MeltLoop_DIF.dds"
 SCARRED_ROCK_DIF = TEX_ROOT + r"\ScarredRock_DIF.dds"
 SCARRED_ROCK_NML = TEX_ROOT + r"\ScarredRock_NML.dds"
 SANDSTONE_CLEAN_NML = TEX_ROOT + r"\PlainSandstoneLoop_NML.dds"
@@ -702,9 +707,10 @@ def choose_clean_material(rec_name: str, mbase: str, cur_tex: str, cur_nml: str)
             out_files["texture map"] = EARTH_ROCK_DIF
             out_files["normal map"] = SCARRED_ROCK_NML
             return out_files, 0.88, 0.10
-        # DUNE_Boulder uses WavySedimentaryDARK_DIF: keep dark desert tone, calm NML & scale
+        # DUNE_Boulder: replace striped WavySedimentaryDARK with clean dark basalt stone
+        out_files["texture map"] = BASALT_DARK_DIF
         out_files["normal map"] = SCARRED_ROCK_NML
-        return out_files, 0.82, 0.10
+        return out_files, 0.85, 0.10
 
     # 6. Small fieldstones / contour stones (Bouldersmall15..21)
     if mbase.startswith("bouldersmall"):
@@ -718,9 +724,15 @@ def choose_clean_material(rec_name: str, mbase: str, cur_tex: str, cur_nml: str)
             out_files["texture map"] = SANDSTONE_CLEAN_DIF
             out_files["normal map"] = SANDSTONE_CLEAN_NML
             return out_files, 0.80, 0.10
-        # Dark / purple Akakus contour stones: keep authentic dark biome color, use calm stone NML
-        out_files["normal map"] = SANDSTONE_CLEAN_NML
-        return out_files, 0.72, 0.10
+        # Very dark dune / AkakusDark stones: non-striped dark volcanic basalt stone
+        if "dark" in name_low:
+            out_files["texture map"] = BASALT_DARK_DIF
+            out_files["normal map"] = SCARRED_ROCK_NML
+            return out_files, 0.85, 0.10
+        # ContourStones & brown-inGrass: replace striped dry-mud Akakus textures with clean Darkstone
+        out_files["texture map"] = DARKSTONE_DIF
+        out_files["normal map"] = SCARRED_ROCK_NML
+        return out_files, 0.85, 0.10
 
     # Fallback for any legacy rock mesh
     if not cur_tex_low:
@@ -732,10 +744,10 @@ def choose_clean_material(rec_name: str, mbase: str, cur_tex: str, cur_nml: str)
 def build_fcs_mod(mod_path: Path, patches: list[dict]) -> None:
     author = "Kenshi Live Show"
     desc = (
-        "Upgrades 40 low-poly small and medium boulder and rock meshes with restrained geological "
-        "sculpting and continuous cylindrical-plus-cap UVs, and converts 84 textureless TERRAIN "
-        "and macro-TRIPLANAR boulder FoliageMesh records to clean, shape-matched UV-mapped stone "
-        "materials with balanced tangent-space normal maps."
+        "TimeLight Rock & Boulder Polish: upgrades 40 textureless small and medium boulder meshes "
+        "with welded smooth normals and clean cylindrical-plus-cap UVs at ~1.01x vanilla poly count, "
+        "and converts 84 TERRAIN and TRIPLANAR FoliageMesh records to non-striped single-stone "
+        "UV-mapped materials with balanced tangent-space normal maps."
     )
     deps = "gamedata.base,Newwworld.mod"
     refs = ""
@@ -858,7 +870,7 @@ def main():
         '<ModData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">\n'
         '  <id>0</id>\n'
         '  <mod>KlsRockPolish</mod>\n'
-        '  <title>KLS Textureless Rock &amp; Boulder Polish</title>\n'
+        '  <title>TimeLight Rock &amp; Boulder Polish</title>\n'
         '  <tags><string>Environment</string><string>Graphical</string></tags>\n'
         '  <visibility>0</visibility>\n'
         '  <lastUpdate xsi:nil="true" />\n'
