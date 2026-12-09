@@ -12,6 +12,10 @@ TimeLight Rock & Boulder Polish 1.0.2 for **stock Kenshi (Ogre 1.8) and MeitouCl
 2. Extract the `KlsRockPolish` folder into your Kenshi `mods` directory (`mods/KlsRockPolish/KlsRockPolish.mod`).
 3. Enable **TimeLight Rock & Boulder Polish** in the Kenshi or MeitouClient launcher.
 
+### Beta / Work in Progress & AI Disclosure
+- **Beta / WIP:** This mod is an active work in progress and there may be bugs. Please report any bugs or biome blending feedback in the official MeitouClient Modding Discord: https://discord.gg/uz6HxCxSWx
+- **AI Disclosure:** Built with AI-assisted coding and tooling. Full generator source code is open and public on GitHub under GPL-3.0-or-later.
+
 SHA-256:
 - `TimeLightRockPolish-1.0.2.zip`: `948282f57a3cc25c677d3b5ac50ff56258c1b1b3246b8f95499f3ea34e09e6ba`
 - `TimeLightRockPolish-1.0.2-source.zip`: `a90f480b4612c8691b1222384e1faecda83e77d100b1efa106cb05e6502da210`

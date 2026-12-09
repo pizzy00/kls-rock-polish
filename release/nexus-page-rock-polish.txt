@@ -36,5 +36,9 @@ Extract the [i]KlsRockPolish[/i] folder from [i]TimeLightRockPolish-1.0.2.zip[/i
 Tested with 0 conflicts across a 112-mod load order (including Minor Mesh Fixes, Reactive World, Slopeless, and Fixing Clipping Issues).
 GitHub & GPL-3.0 generator source: [url=https://github.com/pizzy00/kls-rock-polish]github.com/pizzy00/kls-rock-polish[/url]
 
+[size=4][b]Beta / Work in Progress & AI Disclosure[/b][/size]
+[b]Beta / WIP:[/b] This mod is an active work in progress and there may be bugs. Please report any bugs, visual glitches, or biome blending feedback in the MeitouClient Modding Discord: [url=https://discord.gg/uz6HxCxSWx]https://discord.gg/uz6HxCxSWx[/url]
+[b]AI Disclosure:[/b] Built with AI-assisted coding and tooling. Full generator source code is open and public on GitHub (GPL-3.0-or-later).
+
 [size=4][b]About[/b][/size]
-Built by the Kenshi Live Show team (@BeepIsTooStrong). Feedback and bug reports are welcome in the comments or on GitHub.
+Built by the Kenshi Live Show team (@BeepIsTooStrong). Feedback and bug reports are welcome in the comments, on GitHub, or in Discord.
