@@ -1,0 +1,18 @@
+[h1]KLS Textureless Rock & Boulder Polish[/h1]
+Replaces Kenshi's rough, low-poly, textureless small and medium boulders with cleanly sculpted, UV-unwrapped rock meshes and 84 normal-mapped single-stone materials.
+
+[b]Works on both stock Kenshi and MeitouClient.[/b] Only ~1.18 MB, zero extra texture VRAM, and zero external mod dependencies.
+
+[h2]What It Fixes[/h2]
+[list]
+[*][b]40 Sculpted Rock Meshes:[/b] Upgrades Bouldersmall15..21, Boulder01..17, Boulderbig08..13, FlatSlab01..06, SmoothBoulder01..06, GreenGlass01..05, Rock_LowPoly, and Rock_Round from 10-52 tri blocks into clean, shape-matched stone meshes with smooth normals, tangents, binormals, and continuous cylindrical + cap UVs.
+[*][b]84 Clean UV-Mapped Materials:[/b] Fixes macro-stretched TERRAIN (1 tile per 1,667 units) and TRIPLANAR small boulders across 37-45 biomes with natural stone scale and full tangent-space normal maps.
+[*][b]Large Cliffs Preserved:[/b] Massive terrain-scale cliffs and mesas stay in TERRAIN mode so they blend naturally into biome slopes.
+[*][b]Zero Performance Hit:[/b] Reuses existing vanilla (or your installed hi-res) rock textures with lighter per-pixel shading than triplanar/terrain foliage.
+[/list]
+
+[h2]Compatibility[/h2]
+Tested with 0 conflicts across a 112-mod load order (Minor Mesh Fixes, Reactive World, Slopeless, Fixing Clipping Issues, and hi-res texture packs). Safe to add or remove mid-save.
+
+GitHub & GPL-3.0 source: https://github.com/pizzy00/kls-rock-polish
+Built by the Kenshi Live Show team (@BeepIsTooStrong).

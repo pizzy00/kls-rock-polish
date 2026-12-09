@@ -1,0 +1,9 @@
+**KLS Rock & Boulder Polish v1.0.0** is out for **both stock Kenshi and MeitouClient**!
+
+Fixes the smooth, rough low-poly textureless small and medium boulders scattered across Kenshi's biomes:
+- **40 sculpted Ogre 1.8 rock meshes** (`Bouldersmall`, `Boulder`, `Boulderbig`, `FlatSlab`, `SmoothBoulder`, `GreenGlass`, `Rock_LowPoly`, `Rock_Round`), upgraded from 10 to 52 triangles up to ~440 to 832 triangles with shape-matched geological sculpting and continuous cylindrical + cap UVs.
+- **84 clean `UV_MAPPED` material overrides** (`KlsRockPolish.mod`), replacing macro-stretched `TERRAIN` and `TRIPLANAR` boulders with natural single-stone grain and full tangent-space normal maps.
+- **Virtually zero performance hit:** ~1.18 MB total, 0 MB extra texture VRAM (reuses vanilla or hi-res rock textures), and lighter per-pixel shading than triplanar/terrain blending.
+
+Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.0>
+More show mods: <https://beepistoostrong.com/mods.html>

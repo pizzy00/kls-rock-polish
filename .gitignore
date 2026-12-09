@@ -1,0 +1,9 @@
+out/
+release/*.zip
+__pycache__/
+*.pyc
+*.tar
+*.tmp
+_deploy_rock_polish.sh
+/rock_polish_qa.png
+/rock_polish_qa_more.png
