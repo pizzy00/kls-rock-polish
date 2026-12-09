@@ -16,7 +16,7 @@ Replaces Kenshi's rough, textureless small and medium boulders with smooth-norma
 - **40 smooth-normal, UV-unwrapped Ogre 1.8 `.mesh` files (`3,112 -> 3,140` total tris, ~1.01x vanilla):** `Bouldersmall15/18/19/20/21`, `Boulder01..07/11/12/14/16/17`, `Boulderbig08/09/10/13`, `FlatSlab01..06`, `SmoothBoulder01..06`, `GreenGlass01..05`, `Rock_LowPoly`, and `Rock_Round`.
   - 39 of 40 meshes keep their exact 1.0x vanilla triangle count with welded smooth vertex normals and full Lengyel tangents/binormals; only the 10-triangle `Bouldersmall15` gets a single subdivision (`10 -> 40` tris, matching `Bouldersmall18..21`).
   - Continuous 360-degree cylindrical-side plus planar top/bottom cap UV unwrap with pole-pinch prevention so rock grain wraps naturally around each boulder while keeping original bounds and origins.
-- **84 `FoliageMesh` material overrides (`KlsRockPolish.mod`, FCS v16):** Switches affected small and medium boulder records to `material type = 0 (UV_MAPPED)` with calm natural grain scale (`0.72` to `0.95`), matte stone specular (`0.10`), and clean non-striped vanilla single-stone diffuse + normal maps (`Darkstone_Floor`, `SeaCliff_MeltLoop`, `Landtexture_Rocksurface01`, `ScarredRock`, `Bedded_Sandstone`, `PlainSandstoneLoop`, `Whitestone_Floor`, `Landtexture_Swamp_Rocksurface01`). Automatically benefits from hi-res texture packs if installed.
+- **84 `FoliageMesh` material overrides (`KlsRockPolish.mod`, FCS v16):** Switches affected small and medium boulder records to `material type = 0 (UV_MAPPED)` with calm natural grain scale (`0.72` to `0.95`), matte stone specular (`0.10`), and clean non-striped vanilla single-stone diffuse + normal maps (`Road_NewTex_Stones02`, `Landtexture_Rocksurface01`, `ScarredRock`, `PlainSandstoneLoop`, `Landtexture_Swamp_Rocksurface01`, `Bedded_Sandstone_NML`). Automatically benefits from hi-res texture packs if installed.
 - **Large cliff and mesa formations untouched:** Massive terrain-scale rock formations (`span = 66` to `1,360` world units) stay in `TERRAIN` mode so they continue blending seamlessly with biome cliffs.
 
 ## Before & After Previews
@@ -33,7 +33,7 @@ Replaces Kenshi's rough, textureless small and medium boulders with smooth-norma
 
 ## Install
 
-1. Download `TimeLightRockPolish-1.0.1.zip` from the [Releases](https://github.com/pizzy00/kls-rock-polish/releases) page.
+1. Download `TimeLightRockPolish-1.0.2.zip` from the [Releases](https://github.com/pizzy00/kls-rock-polish/releases) page.
 2. Extract the `KlsRockPolish` folder into your Kenshi `mods` folder so `mods/KlsRockPolish/KlsRockPolish.mod` exists.
 3. Enable **TimeLight Rock & Boulder Polish** (`KlsRockPolish.mod`) in the Kenshi or MeitouClient launcher.
 

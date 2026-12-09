@@ -8,7 +8,7 @@ ROOT = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish")
 OUT_MOD = ROOT / "out" / "KlsRockPolish"
 REL = ROOT / "release"
 DOCS = ROOT / "docs"
-VER = "1.0.1"
+VER = "1.0.2"
 
 REL.mkdir(parents=True, exist_ok=True)
 
@@ -71,10 +71,10 @@ s_mod = sha256_file(OUT_MOD / "KlsRockPolish.mod")
 
 ![TimeLight Rock & Boulder Polish Before and After](https://raw.githubusercontent.com/pizzy00/kls-rock-polish/main/docs/kls_rock_polish_hero.jpg)
 
-### What's New in 1.0.1 (Community Feedback Update)
-- **8x Lower Poly Count (`25,676 -> 3,140` total tris, ~1.01x vanilla):** 39 of 40 meshes now keep their exact 1.0x vanilla triangle count using welded smooth vertex normals and tangent-space normal maps; only the 10-triangle `Bouldersmall15` is subdivided once (`10 -> 40` tris, down from 640 tris). Zip size dropped from 899 KB to ~195 KB.
-- **No More Striped Dry-Mud Look on Dark Boulders:** Replaced the striped `Akakus_Purple_Rocks`, `Akakus_NewRockFaces`, and `WavySedimentaryDARK` textures on dark small boulders and dune rocks (`ContourStones`, `Bouldersmall15..21`, `AkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) with non-striped `Darkstone_Floor_DIF` and `SeaCliff_MeltLoop_DIF` paired with `ScarredRock_NML`.
-- **Save-Compatible Update:** Keeps the `KlsRockPolish` folder and `KlsRockPolish.mod` filename unchanged for drop-in replacement on existing saves.
+### What's New in 1.0.2 (Biome Blending & Brightness Polish)
+- **No More Sticking-Out White Rocks (Hiver Villages / Vain / Grass):** Fixed `FOLIAGE_Bouldersmall-white-inGrass01 (Brown - sub rocks)` to use warm earthy stone (`Landtexture_Rocksurface01_DIF`), toned down `white-inGrass02..04` from bright chalky `Whitestone_Floor` to muted weathered grey `ScarredRock_DIF` + `PlainSandstoneLoop_NML`, and moved `Rock_FlatSlab01..06` from bright light-grey to warm earthy `Landtexture_Rocksurface01_DIF` + `Bedded_Sandstone_NML`.
+- **Brighter Non-Striped Dark Desert Boulders (Squin / Stenn Desert / Dunes):** Shifted dark small boulders and dune boulders (`ContourStones`, `Bouldersmall15..21`, `AkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) to brighter warm weathered stone (`Road_NewTex_Stones02_DIF` + `ScarredRock_NML`) with zero horizontal or vertical dark grid lines.
+- **Same ~1.01x Vanilla Poly Count (`3,112 -> 3,140` tris):** 39 of 40 rock meshes stay at exact 1.0x vanilla triangle count with welded smooth normals and clean UVs; only the 10-tri `Bouldersmall15` is subdivided once to 40 tris. Drop-in save-compatible update (`KlsRockPolish.mod`).
 
 ### Install
 1. Download **{main_zip.name}** below.
@@ -90,14 +90,14 @@ SHA-256:
 )
 
 (REL / "discord-rock-polish-announce.txt").write_text(
-    """**TimeLight Rock & Boulder Polish v1.0.1** is live for **both stock Kenshi and MeitouClient** (updated directly from community feedback)!
+    """**TimeLight Rock & Boulder Polish v1.0.2** is live for **both stock Kenshi and MeitouClient**!
 
-What changed in v1.0.1:
-- **~1.01x vanilla poly count (`3,112 -> 3,140` total tris across all 40 meshes):** Cut triangle counts by 8x compared to v1.0.0. 39 of 40 rocks stay at their exact 1.0x vanilla triangle count using welded smooth normals + clean cylindrical/cap UVs, and only the 10-tri `Bouldersmall15` gets a single 10 -> 40 tri pass.
-- **Fixed striped dry-mud look on dark boulders:** Replaced striped `Akakus` and `WavySedimentaryDARK` rock textures on dark stones and dune boulders with natural, non-striped `Darkstone_Floor` and dark basalt (`SeaCliff_MeltLoop`) + `ScarredRock` normal maps.
-- **Zero extra texture VRAM & lighter shading:** ~195 KB zipped, 0 external dependencies, and standard `UV_MAPPED` shading uses fewer texture fetches per pixel than vanilla triplanar/terrain rocks.
+What's tuned in v1.0.2 (more community feedback):
+- **Fixed bright white rocks sticking out around Hiver Villages & grassy biomes:** Corrected `white-inGrass01 (Brown - sub rocks)` to warm earthy brown stone, replaced bright chalky `Whitestone_Floor` on `white-inGrass02..04` with muted weathered grey `ScarredRock` + smooth stone normals, and shifted `FlatSlab01..06` from bright light-grey to warm earthy sandstone (`Landtexture_Rocksurface01` + `Bedded_Sandstone` normals).
+- **Brighter non-striped dark desert boulders (Squin / Stenn Desert / Dunes):** Lifted dark small rocks and dune boulders to brighter warm weathered stone (`Road_NewTex_Stones02` + `ScarredRock` normals) with zero dark grid lines so they blend naturally on pale sand.
+- **Same ~1.01x vanilla poly count (`3,112 -> 3,140` total tris across all 40 meshes):** 152 KB zip, 0 MB extra texture VRAM, drop-in save-compatible update.
 
-Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.1>
+Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.2>
 More show mods: <https://beepistoostrong.com/mods.html>
 """,
     encoding="utf-8",

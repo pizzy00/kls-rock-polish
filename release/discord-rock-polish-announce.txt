@@ -1,9 +1,9 @@
-**TimeLight Rock & Boulder Polish v1.0.1** is live for **both stock Kenshi and MeitouClient** (updated directly from community feedback)!
+**TimeLight Rock & Boulder Polish v1.0.2** is live for **both stock Kenshi and MeitouClient**!
 
-What changed in v1.0.1:
-- **~1.01x vanilla poly count (`3,112 -> 3,140` total tris across all 40 meshes):** Cut triangle counts by 8x compared to v1.0.0. 39 of 40 rocks stay at their exact 1.0x vanilla triangle count using welded smooth normals + clean cylindrical/cap UVs, and only the 10-tri `Bouldersmall15` gets a single 10 -> 40 tri pass.
-- **Fixed striped dry-mud look on dark boulders:** Replaced striped `Akakus` and `WavySedimentaryDARK` rock textures on dark stones and dune boulders with natural, non-striped `Darkstone_Floor` and dark basalt (`SeaCliff_MeltLoop`) + `ScarredRock` normal maps.
-- **Zero extra texture VRAM & lighter shading:** ~195 KB zipped, 0 external dependencies, and standard `UV_MAPPED` shading uses fewer texture fetches per pixel than vanilla triplanar/terrain rocks.
+What's tuned in v1.0.2 (more community feedback):
+- **Fixed bright white rocks sticking out around Hiver Villages & grassy biomes:** Corrected `white-inGrass01 (Brown - sub rocks)` to warm earthy brown stone, replaced bright chalky `Whitestone_Floor` on `white-inGrass02..04` with muted weathered grey `ScarredRock` + smooth stone normals, and shifted `FlatSlab01..06` from bright light-grey to warm earthy sandstone (`Landtexture_Rocksurface01` + `Bedded_Sandstone` normals).
+- **Brighter non-striped dark desert boulders (Squin / Stenn Desert / Dunes):** Lifted dark small rocks and dune boulders to brighter warm weathered stone (`Road_NewTex_Stones02` + `ScarredRock` normals) with zero dark grid lines so they blend naturally on pale sand.
+- **Same ~1.01x vanilla poly count (`3,112 -> 3,140` total tris across all 40 meshes):** 152 KB zip, 0 MB extra texture VRAM, drop-in save-compatible update.
 
-Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.1>
+Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.2>
 More show mods: <https://beepistoostrong.com/mods.html>

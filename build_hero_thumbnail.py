@@ -83,8 +83,8 @@ def main():
     # 4 strongest rock pairs in a 2x2 grid on each side (Left 2x2 = Before, Right 2x2 = After)
     HERO_ROCKS = [
         ("Boulder04.mesh", "Landtexture_Rocksurface01_DIF.dds", "ScarredRock_NML.dds", 0.88, "Boulder04 (48 tris, 1x)"),
-        ("FlatSlab01.mesh", "Bedded_Sandstone_DIF.dds", "Bedded_Sandstone_NML.dds", 0.72, "FlatSlab01 (52 tris, 1x)"),
-        ("Bouldersmall15.mesh", "Darkstone_Floor_DIF.dds", "ScarredRock_NML.dds", 0.85, "Bouldersmall15 (10 -> 40 tris)"),
+        ("FlatSlab01.mesh", "Landtexture_Rocksurface01_DIF.dds", "Bedded_Sandstone_NML.dds", 0.78, "FlatSlab01 (52 tris, 1x)"),
+        ("Bouldersmall15.mesh", "Road_NewTex_Stones02_DIF.dds", "ScarredRock_NML.dds", 0.85, "Bouldersmall15 (10 -> 40 tris)"),
         ("Boulderbig08.mesh", "ScarredRock_DIF.dds", "ScarredRock_NML.dds", 0.95, "Boulderbig08 (110 tris, 1x)"),
     ]
 

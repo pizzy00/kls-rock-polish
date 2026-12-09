@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-09)
+- **Fixed bright white rocks sticking out in grassy and Hive biomes:** Fixed `FOLIAGE_Bouldersmall-white-inGrass01 (Brown - sub rocks)` to use warm earthy stone (`Landtexture_Rocksurface01_DIF`) instead of white, toned down `FOLIAGE_Bouldersmall-white-inGrass02..04` from bright `Whitestone_Floor` to muted weathered grey `ScarredRock_DIF` + `PlainSandstoneLoop_NML`, and shifted `Rock_FlatSlab01..06` from bright light-grey `Bedded_Sandstone_DIF` to warm earthy `Landtexture_Rocksurface01_DIF` + `Bedded_Sandstone_NML`.
+- **Brighter, non-striped dark desert boulders (Squin / Stenn Desert / Dunes):** Shifted dark small boulders and dune boulders (`ContourStones`, `Bouldersmall15..21`, `AkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) to brighter warm weathered stone (`Road_NewTex_Stones02_DIF` + `ScarredRock_NML`) with zero dark grid lines so they blend naturally on pale desert sand.
+
 ## 1.0.1 (2026-12-09)
 - **Community feedback: massive poly-count reduction (`25,676 -> 3,140` total tris, ~1.01x vanilla):** Replaced heavy subdivision with welded smooth vertex normals and clean UV/tangent generation at 1.0x vanilla triangle count on 39 of 40 rock meshes, subdividing only the 10-tri `Bouldersmall15` once (`10 -> 40` tris, down from 640 tris).
 - **Community feedback: removed striped dry-mud look on dark boulders:** Replaced striped `Akakus_Purple_Rocks_DIF`, `Akakus_NewRockFaces_DIF`, and `WavySedimentaryDARK_DIF` on dark boulders (`ContourStones`, `Bouldersmall15..21`, `BouldersmallAkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) with non-striped `Darkstone_Floor_DIF` and `SeaCliff_MeltLoop_DIF` paired with `ScarredRock_NML`.

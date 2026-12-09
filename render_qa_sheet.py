@@ -13,12 +13,12 @@ OUT_MOD = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish\out\Kls
 QA_PNG = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish\rock_polish_qa.png")
 
 SAMPLES = [
-    ("Bouldersmall15.mesh", "Darkstone_Floor_DIF.dds", "ScarredRock_NML.dds", 0.85),
-    ("Bouldersmall21.mesh", "Darkstone_Floor_DIF.dds", "ScarredRock_NML.dds", 0.85),
+    ("Bouldersmall15.mesh", "Road_NewTex_Stones02_DIF.dds", "ScarredRock_NML.dds", 0.85),
+    ("Bouldersmall21.mesh", "Road_NewTex_Stones02_DIF.dds", "ScarredRock_NML.dds", 0.85),
     ("Boulder01.mesh", "Landtexture_Rocksurface01_DIF.dds", "ScarredRock_NML.dds", 0.88),
     ("Boulder04.mesh", "Landtexture_Rocksurface01_DIF.dds", "ScarredRock_NML.dds", 0.88),
     ("Boulderbig08.mesh", "ScarredRock_DIF.dds", "ScarredRock_NML.dds", 0.95),
-    ("FlatSlab01.mesh", "Bedded_Sandstone_DIF.dds", "Bedded_Sandstone_NML.dds", 0.72),
+    ("FlatSlab01.mesh", "Landtexture_Rocksurface01_DIF.dds", "Bedded_Sandstone_NML.dds", 0.78),
     ("SmoothBoulder01.mesh", "Landtexture_Swamp_Rocksurface01_DIF.dds", "PlainSandstoneLoop_NML.dds", 0.78),
     ("Bouldersmall18.mesh", "PlainSandstoneLoop_DIF.dds", "PlainSandstoneLoop_NML.dds", 0.80),
 ]

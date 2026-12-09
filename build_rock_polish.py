@@ -91,19 +91,15 @@ MESH_RECIPES: dict[str, tuple[int, int, float, float, float, bool]] = {
     "Rock_Round.mesh": (0, 1, 0.20, 0.000, 0.000, False),
 }
 
-# Clean, calm single-stone vanilla Kenshi textures (no striped mud-crack or cobble-pile patterns)
+# Clean, calm single-stone vanilla Kenshi textures (no striped mud-crack or chalky white patterns)
 TEX_ROOT = r".\data\newland\land\textures"
 EARTH_ROCK_DIF = TEX_ROOT + r"\Landtexture_Rocksurface01_DIF.dds"
-DARKSTONE_DIF = TEX_ROOT + r"\Darkstone_Floor_DIF.dds"
-BASALT_DARK_DIF = TEX_ROOT + r"\SeaCliff_MeltLoop_DIF.dds"
+MED_DARK_ROCK_DIF = TEX_ROOT + r"\Road_NewTex_Stones02_DIF.dds"
 SCARRED_ROCK_DIF = TEX_ROOT + r"\ScarredRock_DIF.dds"
 SCARRED_ROCK_NML = TEX_ROOT + r"\ScarredRock_NML.dds"
 SANDSTONE_CLEAN_NML = TEX_ROOT + r"\PlainSandstoneLoop_NML.dds"
 SANDSTONE_CLEAN_DIF = TEX_ROOT + r"\PlainSandstoneLoop_DIF.dds"
-WHITESTONE_DIF = TEX_ROOT + r"\Whitestone_Floor_DIF.dds"
-WHITESTONE_NML = TEX_ROOT + r"\Whitestone_Floor_NML.dds"
 SWAMP_ROCK_DIF = TEX_ROOT + r"\Landtexture_Swamp_Rocksurface01_DIF.dds"
-BEDDED_SLAB_DIF = TEX_ROOT + r"\Bedded_Sandstone_DIF.dds"
 BEDDED_SLAB_NML = TEX_ROOT + r"\Bedded_Sandstone_NML.dds"
 
 
@@ -678,11 +674,11 @@ def choose_clean_material(rec_name: str, mbase: str, cur_tex: str, cur_nml: str)
         out_files["normal map"] = SANDSTONE_CLEAN_NML
         return out_files, 0.78, 0.14
 
-    # 2. Flat sedimentary slabs: fine horizontal bedding matching flat slab silhouette
+    # 2. Flat sedimentary slabs: warm earthy stone with subtle horizontal bedding (blends in Vain/Border/Shek)
     if mbase.startswith("flatslab"):
-        out_files["texture map"] = BEDDED_SLAB_DIF
+        out_files["texture map"] = EARTH_ROCK_DIF
         out_files["normal map"] = BEDDED_SLAB_NML
-        return out_files, 0.72, 0.10
+        return out_files, 0.78, 0.10
 
     # 3. Crystalline GreenGlass shards: preserve vanilla GreenGlass diffuse, glossy specular
     if mbase.startswith("greenglass"):
@@ -707,30 +703,30 @@ def choose_clean_material(rec_name: str, mbase: str, cur_tex: str, cur_nml: str)
             out_files["texture map"] = EARTH_ROCK_DIF
             out_files["normal map"] = SCARRED_ROCK_NML
             return out_files, 0.88, 0.10
-        # DUNE_Boulder: replace striped WavySedimentaryDARK with clean dark basalt stone
-        out_files["texture map"] = BASALT_DARK_DIF
+        # DUNE_Boulder: brighter non-striped weathered desert stone
+        out_files["texture map"] = MED_DARK_ROCK_DIF
         out_files["normal map"] = SCARRED_ROCK_NML
         return out_files, 0.85, 0.10
 
     # 6. Small fieldstones / contour stones (Bouldersmall15..21)
     if mbase.startswith("bouldersmall"):
-        # Pale rocks in grass: replace cracked-mud / gravel-floor textures with clean Whitestone
+        # Note: "white-inGrass01 (Brown - sub rocks)" is actually brown sub-rocks, not white!
+        if "brown - sub rocks" in name_low:
+            out_files["texture map"] = EARTH_ROCK_DIF
+            out_files["normal map"] = SCARRED_ROCK_NML
+            return out_files, 0.85, 0.10
+        # Pale rocks in grass: muted natural grey stone (no glowing chalk-white or bubbly NML)
         if "white-ingrass" in name_low or cur_tex_low in ("driedcracked_dif.dds", "desertfloorrock01_dif.dds"):
-            out_files["texture map"] = WHITESTONE_DIF
-            out_files["normal map"] = WHITESTONE_NML
-            return out_files, 0.80, 0.10
-        # Desert / sandstone small boulders: swap harsh diagonal Crossbedded for clean PlainSandstone
+            out_files["texture map"] = SCARRED_ROCK_DIF
+            out_files["normal map"] = SANDSTONE_CLEAN_NML
+            return out_files, 0.82, 0.10
+        # Desert / sandstone small boulders: clean PlainSandstone
         if cur_tex_low == "crossbedded_sandstone_dif.dds":
             out_files["texture map"] = SANDSTONE_CLEAN_DIF
             out_files["normal map"] = SANDSTONE_CLEAN_NML
             return out_files, 0.80, 0.10
-        # Very dark dune / AkakusDark stones: non-striped dark volcanic basalt stone
-        if "dark" in name_low:
-            out_files["texture map"] = BASALT_DARK_DIF
-            out_files["normal map"] = SCARRED_ROCK_NML
-            return out_files, 0.85, 0.10
-        # ContourStones & brown-inGrass: replace striped dry-mud Akakus textures with clean Darkstone
-        out_files["texture map"] = DARKSTONE_DIF
+        # Dark contour stones, AkakusDark, ManyDark DUNES: brighter non-striped warm dark stone
+        out_files["texture map"] = MED_DARK_ROCK_DIF
         out_files["normal map"] = SCARRED_ROCK_NML
         return out_files, 0.85, 0.10
 

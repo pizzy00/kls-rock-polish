@@ -1,9 +1,9 @@
-NEXUS MODS PAGE DRAFT: TimeLight Rock & Boulder Polish 1.0.1
+NEXUS MODS PAGE DRAFT: TimeLight Rock & Boulder Polish 1.0.2
 ===========================================================
 Account: BeepIsTooStrong
 Game: Kenshi
 Name: TimeLight Rock and Boulder Polish
-Version: 1.0.1
+Version: 1.0.2
 Category: Visuals and Graphics (or Models and Textures)
 Summary (one line): Fixes 40 textureless small and medium boulders with welded smooth normals, clean UVs at ~1.01x vanilla triangle count, and 84 non-striped normal-mapped stone materials (stock Kenshi & MeitouClient).
 Tags: Visuals and Graphics, Models and Textures, Environment, Immersion, Bug Fixes
@@ -11,8 +11,8 @@ Requirements: Stock Kenshi or MeitouClient (no other mod dependencies)
 Permissions: GPL-3.0-or-later (generator source included). Uses vanilla Kenshi textures.
 
 Files to upload (from kls-rock-polish/release/):
-- Main file: TimeLightRockPolish-1.0.1.zip
-- Optional file: TimeLightRockPolish-1.0.1-source.zip (GPL-3.0 generator source)
+- Main file: TimeLightRockPolish-1.0.2.zip
+- Optional file: TimeLightRockPolish-1.0.2-source.zip (GPL-3.0 generator source)
 - Main image / thumbnail: kls_rock_polish_hero.jpg
 - Gallery images: docs/rock_polish_qa.png, docs/rock_polish_qa_more.png
 
@@ -30,7 +30,7 @@ Fixes the smooth, blocky, textureless small and medium boulders scattered across
 [/list]
 
 [size=4][b]Install[/b][/size]
-Extract the [i]KlsRockPolish[/i] folder from [i]TimeLightRockPolish-1.0.1.zip[/i] into your Kenshi [i]mods[/i] folder, then enable [i]KlsRockPolish.mod[/i] in the launcher.
+Extract the [i]KlsRockPolish[/i] folder from [i]TimeLightRockPolish-1.0.2.zip[/i] into your Kenshi [i]mods[/i] folder, then enable [i]KlsRockPolish.mod[/i] in the launcher.
 
 [size=4][b]Source & Compatibility[/b][/size]
 Tested with 0 conflicts across a 112-mod load order (including Minor Mesh Fixes, Reactive World, Slopeless, and Fixing Clipping Issues).
