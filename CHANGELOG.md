@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 (2026-12-14)
+- **Fixed flat diffuse appearance on dark/contour/dune small boulders in shade, fog, and night light:** Replaced nearly flat `Road_NewTex_Stones02_DIF.dds` (`std = 6.6`) on dark small boulders, `ContourStones`, and `DUNE_Boulder` records with real-grain, non-striped `ScarredRock_DIF.dds` (`std = 24.5`) paired with `ScarredRock_NML.dds` (`tile = 0.90`).
+- **Verified on MeitouClient 0.29.0:** Confirmed `40/40` meshes and `84/84` `FoliageMesh` overrides resolve cleanly through MeitouClient 0.29.0's `AssetLocator`, `GameDatabase`, and `FoliageWorld` with 0 conflicts.
+
 ## 1.0.2 (2026-12-09)
 - **Fixed bright white rocks sticking out in grassy and Hive biomes:** Fixed `FOLIAGE_Bouldersmall-white-inGrass01 (Brown - sub rocks)` to use warm earthy stone (`Landtexture_Rocksurface01_DIF`) instead of white, toned down `FOLIAGE_Bouldersmall-white-inGrass02..04` from bright `Whitestone_Floor` to muted weathered grey `ScarredRock_DIF` + `PlainSandstoneLoop_NML`, and shifted `Rock_FlatSlab01..06` from bright light-grey `Bedded_Sandstone_DIF` to warm earthy `Landtexture_Rocksurface01_DIF` + `Bedded_Sandstone_NML`.
 - **Brighter, non-striped dark desert boulders (Squin / Stenn Desert / Dunes):** Shifted dark small boulders and dune boulders (`ContourStones`, `Bouldersmall15..21`, `AkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) to brighter warm weathered stone (`Road_NewTex_Stones02_DIF` + `ScarredRock_NML`) with zero dark grid lines so they blend naturally on pale desert sand.

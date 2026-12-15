@@ -1,14 +1,14 @@
-TimeLight Rock & Boulder Polish 1.0.2 for **stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.27.x)**: fixes 40 textureless small and medium boulders with welded smooth normals, clean cylindrical-plus-cap UVs at ~1.01x vanilla triangle count, and 84 non-striped single-stone `UV_MAPPED` materials with full tangent-space normal maps.
+TimeLight Rock & Boulder Polish 1.0.3 for **stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.29.x)**: fixes 40 textureless small and medium boulders with welded smooth normals, clean cylindrical-plus-cap UVs at ~1.01x vanilla triangle count, and 84 non-striped single-stone `UV_MAPPED` materials with full tangent-space normal maps.
 
 ![TimeLight Rock & Boulder Polish Before and After](https://raw.githubusercontent.com/pizzy00/kls-rock-polish/main/docs/kls_rock_polish_hero.jpg)
 
-### What's New in 1.0.2 (Biome Blending & Brightness Polish)
-- **No More Sticking-Out White Rocks (Hiver Villages / Vain / Grass):** Fixed `FOLIAGE_Bouldersmall-white-inGrass01 (Brown - sub rocks)` to use warm earthy stone (`Landtexture_Rocksurface01_DIF`), toned down `white-inGrass02..04` from bright chalky `Whitestone_Floor` to muted weathered grey `ScarredRock_DIF` + `PlainSandstoneLoop_NML`, and moved `Rock_FlatSlab01..06` from bright light-grey to warm earthy `Landtexture_Rocksurface01_DIF` + `Bedded_Sandstone_NML`.
-- **Brighter Non-Striped Dark Desert Boulders (Squin / Stenn Desert / Dunes):** Shifted dark small boulders and dune boulders (`ContourStones`, `Bouldersmall15..21`, `AkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) to brighter warm weathered stone (`Road_NewTex_Stones02_DIF` + `ScarredRock_NML`) with zero horizontal or vertical dark grid lines.
+### What's New in 1.0.3 (Diffuse Grain Visibility Fix & Meitou 0.29.0 Verified)
+- **Replaced flat diffuse on dark/contour/dune small boulders:** Swapped nearly flat `Road_NewTex_Stones02_DIF.dds` (`std = 6.6`) on dark small boulders, `ContourStones`, and `DUNE_Boulder` records to real-grain, non-striped `ScarredRock_DIF.dds` (`std = 24.5`) + `ScarredRock_NML.dds` (`tile = 0.90`) so rock texture stays clearly visible in shade, fog, night lighting, and gameplay camera distances.
+- **Verified on MeitouClient 0.29.0:** Confirmed all `40/40` meshes and `84/84` `FoliageMesh` overrides load cleanly through MeitouClient 0.29.0 with 0 conflicts across a 126-mod load order.
 - **Same ~1.01x Vanilla Poly Count (`3,112 -> 3,140` tris):** 39 of 40 rock meshes stay at exact 1.0x vanilla triangle count with welded smooth normals and clean UVs; only the 10-tri `Bouldersmall15` is subdivided once to 40 tris. Drop-in save-compatible update (`KlsRockPolish.mod`).
 
 ### Install
-1. Download **TimeLightRockPolish-1.0.2.zip** below.
+1. Download **TimeLightRockPolish-1.0.3.zip** below (or subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853244974)).
 2. Extract the `KlsRockPolish` folder into your Kenshi `mods` directory (`mods/KlsRockPolish/KlsRockPolish.mod`).
 3. Enable **TimeLight Rock & Boulder Polish** in the Kenshi or MeitouClient launcher.
 
@@ -17,6 +17,6 @@ TimeLight Rock & Boulder Polish 1.0.2 for **stock Kenshi (Ogre 1.8) and MeitouCl
 - **AI Disclosure:** Built with AI-assisted coding and tooling. Full generator source code is open and public on GitHub under GPL-3.0-or-later.
 
 SHA-256:
-- `TimeLightRockPolish-1.0.2.zip`: `948282f57a3cc25c677d3b5ac50ff56258c1b1b3246b8f95499f3ea34e09e6ba`
-- `TimeLightRockPolish-1.0.2-source.zip`: `a90f480b4612c8691b1222384e1faecda83e77d100b1efa106cb05e6502da210`
-- `KlsRockPolish/KlsRockPolish.mod`: `4fd5c6f488509f558421f10edf138ee7c476ffc2e71a749ab3776891754bf391`
+- `TimeLightRockPolish-1.0.3.zip`: `6deafe84f292540f4a4772c4f567eaf198082691d14a3a6a3f31030453da2749`
+- `TimeLightRockPolish-1.0.3-source.zip`: `9ced22b0613ffdf8012d07b5974495de0ae2d037541ddb8bd9fae1b1c7a147a0`
+- `KlsRockPolish/KlsRockPolish.mod`: `364e41e3894874c8a5533f60f528f3fdf63ee225fde8d74a22bbcc893d905c48`

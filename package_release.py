@@ -8,7 +8,7 @@ ROOT = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish")
 OUT_MOD = ROOT / "out" / "KlsRockPolish"
 REL = ROOT / "release"
 DOCS = ROOT / "docs"
-VER = "1.0.2"
+VER = "1.0.3"
 
 REL.mkdir(parents=True, exist_ok=True)
 
@@ -67,19 +67,23 @@ s_mod = sha256_file(OUT_MOD / "KlsRockPolish.mod")
 )
 
 (REL / "RELEASE_NOTES.md").write_text(
-    f"""TimeLight Rock & Boulder Polish {VER} for **stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.27.x)**: fixes 40 textureless small and medium boulders with welded smooth normals, clean cylindrical-plus-cap UVs at ~1.01x vanilla triangle count, and 84 non-striped single-stone `UV_MAPPED` materials with full tangent-space normal maps.
+    f"""TimeLight Rock & Boulder Polish {VER} for **stock Kenshi (Ogre 1.8) and MeitouClient (0.24.x through 0.29.x)**: fixes 40 textureless small and medium boulders with welded smooth normals, clean cylindrical-plus-cap UVs at ~1.01x vanilla triangle count, and 84 non-striped single-stone `UV_MAPPED` materials with full tangent-space normal maps.
 
 ![TimeLight Rock & Boulder Polish Before and After](https://raw.githubusercontent.com/pizzy00/kls-rock-polish/main/docs/kls_rock_polish_hero.jpg)
 
-### What's New in 1.0.2 (Biome Blending & Brightness Polish)
-- **No More Sticking-Out White Rocks (Hiver Villages / Vain / Grass):** Fixed `FOLIAGE_Bouldersmall-white-inGrass01 (Brown - sub rocks)` to use warm earthy stone (`Landtexture_Rocksurface01_DIF`), toned down `white-inGrass02..04` from bright chalky `Whitestone_Floor` to muted weathered grey `ScarredRock_DIF` + `PlainSandstoneLoop_NML`, and moved `Rock_FlatSlab01..06` from bright light-grey to warm earthy `Landtexture_Rocksurface01_DIF` + `Bedded_Sandstone_NML`.
-- **Brighter Non-Striped Dark Desert Boulders (Squin / Stenn Desert / Dunes):** Shifted dark small boulders and dune boulders (`ContourStones`, `Bouldersmall15..21`, `AkakusDark`, `ManyDark Small DUNES`, `DUNE_Boulder01..17`) to brighter warm weathered stone (`Road_NewTex_Stones02_DIF` + `ScarredRock_NML`) with zero horizontal or vertical dark grid lines.
+### What's New in 1.0.3 (Diffuse Grain Visibility Fix & Meitou 0.29.0 Verified)
+- **Replaced flat diffuse on dark/contour/dune small boulders:** Swapped nearly flat `Road_NewTex_Stones02_DIF.dds` (`std = 6.6`) on dark small boulders, `ContourStones`, and `DUNE_Boulder` records to real-grain, non-striped `ScarredRock_DIF.dds` (`std = 24.5`) + `ScarredRock_NML.dds` (`tile = 0.90`) so rock texture stays clearly visible in shade, fog, night lighting, and gameplay camera distances.
+- **Verified on MeitouClient 0.29.0:** Confirmed all `40/40` meshes and `84/84` `FoliageMesh` overrides load cleanly through MeitouClient 0.29.0 with 0 conflicts across a 126-mod load order.
 - **Same ~1.01x Vanilla Poly Count (`3,112 -> 3,140` tris):** 39 of 40 rock meshes stay at exact 1.0x vanilla triangle count with welded smooth normals and clean UVs; only the 10-tri `Bouldersmall15` is subdivided once to 40 tris. Drop-in save-compatible update (`KlsRockPolish.mod`).
 
 ### Install
-1. Download **{main_zip.name}** below.
+1. Download **{main_zip.name}** below (or subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853244974)).
 2. Extract the `KlsRockPolish` folder into your Kenshi `mods` directory (`mods/KlsRockPolish/KlsRockPolish.mod`).
 3. Enable **TimeLight Rock & Boulder Polish** in the Kenshi or MeitouClient launcher.
+
+### Beta / Work in Progress & AI Disclosure
+- **Beta / WIP:** This mod is an active work in progress and there may be bugs. Please report any bugs or biome blending feedback in the official MeitouClient Modding Discord: https://discord.gg/uz6HxCxSWx
+- **AI Disclosure:** Built with AI-assisted coding and tooling. Full generator source code is open and public on GitHub under GPL-3.0-or-later.
 
 SHA-256:
 - `{main_zip.name}`: `{s_main}`
@@ -90,14 +94,16 @@ SHA-256:
 )
 
 (REL / "discord-rock-polish-announce.txt").write_text(
-    """**TimeLight Rock & Boulder Polish v1.0.2** is live for **both stock Kenshi and MeitouClient**!
+    """**TimeLight Rock & Boulder Polish v1.0.3 [Kenshi & MeitouClient]** is live!
 
-What's tuned in v1.0.2 (more community feedback):
-- **Fixed bright white rocks sticking out around Hiver Villages & grassy biomes:** Corrected `white-inGrass01 (Brown - sub rocks)` to warm earthy brown stone, replaced bright chalky `Whitestone_Floor` on `white-inGrass02..04` with muted weathered grey `ScarredRock` + smooth stone normals, and shifted `FlatSlab01..06` from bright light-grey to warm earthy sandstone (`Landtexture_Rocksurface01` + `Bedded_Sandstone` normals).
-- **Brighter non-striped dark desert boulders (Squin / Stenn Desert / Dunes):** Lifted dark small rocks and dune boulders to brighter warm weathered stone (`Road_NewTex_Stones02` + `ScarredRock` normals) with zero dark grid lines so they blend naturally on pale sand.
-- **Same ~1.01x vanilla poly count (`3,112 -> 3,140` total tris across all 40 meshes):** 152 KB zip, 0 MB extra texture VRAM, drop-in save-compatible update.
+What's improved in v1.0.3:
+- **Real diffuse stone grain on dark/contour/dune small boulders:** Replaced nearly flat `Road_NewTex_Stones02_DIF` (`std = 6.6`) with real-grain, non-striped `ScarredRock_DIF` (`std = 24.5`) + `ScarredRock_NML` (`tile = 0.90`) so dark boulders stay visibly textured even in shade, fog, night lighting, and normal camera distances.
+- **Verified on MeitouClient 0.29.0 & stock Kenshi:** 40 smooth-normal UV meshes (`3,112 -> 3,140` total tris, ~1.01x vanilla), 84 `UV_MAPPED` material overrides, 152 KB zip, 0 MB extra texture VRAM, drop-in save-compatible update.
 
-Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.2>
+**Beta / WIP & AI Disclosure:** Active work in progress (beta) and there may be bugs. Built with AI-assisted coding and tooling (full GPL-3.0 generator source on GitHub). Report bugs in the MeitouClient Modding Discord: <https://discord.gg/uz6HxCxSWx>
+
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3853244974>
+GitHub + zip + GPL-3.0 source: <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.3>
 More show mods: <https://beepistoostrong.com/mods.html>
 """,
     encoding="utf-8",
@@ -142,8 +148,12 @@ Extract the [i]KlsRockPolish[/i] folder from [i]{main_zip.name}[/i] into your Ke
 Tested with 0 conflicts across a 112-mod load order (including Minor Mesh Fixes, Reactive World, Slopeless, and Fixing Clipping Issues).
 GitHub & GPL-3.0 generator source: [url=https://github.com/pizzy00/kls-rock-polish]github.com/pizzy00/kls-rock-polish[/url]
 
+[size=4][b]Beta / Work in Progress & AI Disclosure[/b][/size]
+[b]Beta / WIP:[/b] This mod is an active work in progress and there may be bugs. Please report any bugs, visual glitches, or biome blending feedback in the MeitouClient Modding Discord: [url=https://discord.gg/uz6HxCxSWx]https://discord.gg/uz6HxCxSWx[/url]
+[b]AI Disclosure:[/b] Built with AI-assisted coding and tooling. Full generator source code is open and public on GitHub (GPL-3.0-or-later).
+
 [size=4][b]About[/b][/size]
-Built by the Kenshi Live Show team (@BeepIsTooStrong). Feedback and bug reports are welcome in the comments or on GitHub.
+Built by the Kenshi Live Show team (@BeepIsTooStrong). Feedback and bug reports are welcome on GitHub or in Discord.
 """,
     encoding="utf-8",
 )

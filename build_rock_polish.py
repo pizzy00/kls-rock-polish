@@ -91,10 +91,9 @@ MESH_RECIPES: dict[str, tuple[int, int, float, float, float, bool]] = {
     "Rock_Round.mesh": (0, 1, 0.20, 0.000, 0.000, False),
 }
 
-# Clean, calm single-stone vanilla Kenshi textures (no striped mud-crack or chalky white patterns)
+# Clean, calm single-stone vanilla Kenshi textures (real diffuse stone grain, no flat/striped/chalky patterns)
 TEX_ROOT = r".\data\newland\land\textures"
 EARTH_ROCK_DIF = TEX_ROOT + r"\Landtexture_Rocksurface01_DIF.dds"
-MED_DARK_ROCK_DIF = TEX_ROOT + r"\Road_NewTex_Stones02_DIF.dds"
 SCARRED_ROCK_DIF = TEX_ROOT + r"\ScarredRock_DIF.dds"
 SCARRED_ROCK_NML = TEX_ROOT + r"\ScarredRock_NML.dds"
 SANDSTONE_CLEAN_NML = TEX_ROOT + r"\PlainSandstoneLoop_NML.dds"
@@ -703,10 +702,10 @@ def choose_clean_material(rec_name: str, mbase: str, cur_tex: str, cur_nml: str)
             out_files["texture map"] = EARTH_ROCK_DIF
             out_files["normal map"] = SCARRED_ROCK_NML
             return out_files, 0.88, 0.10
-        # DUNE_Boulder: brighter non-striped weathered desert stone
-        out_files["texture map"] = MED_DARK_ROCK_DIF
+        # DUNE_Boulder: real-grain non-striped weathered stone (visible even in shade/fog/night)
+        out_files["texture map"] = SCARRED_ROCK_DIF
         out_files["normal map"] = SCARRED_ROCK_NML
-        return out_files, 0.85, 0.10
+        return out_files, 0.90, 0.10
 
     # 6. Small fieldstones / contour stones (Bouldersmall15..21)
     if mbase.startswith("bouldersmall"):
@@ -714,21 +713,21 @@ def choose_clean_material(rec_name: str, mbase: str, cur_tex: str, cur_nml: str)
         if "brown - sub rocks" in name_low:
             out_files["texture map"] = EARTH_ROCK_DIF
             out_files["normal map"] = SCARRED_ROCK_NML
-            return out_files, 0.85, 0.10
+            return out_files, 0.88, 0.10
         # Pale rocks in grass: muted natural grey stone (no glowing chalk-white or bubbly NML)
         if "white-ingrass" in name_low or cur_tex_low in ("driedcracked_dif.dds", "desertfloorrock01_dif.dds"):
             out_files["texture map"] = SCARRED_ROCK_DIF
             out_files["normal map"] = SANDSTONE_CLEAN_NML
-            return out_files, 0.82, 0.10
+            return out_files, 0.85, 0.10
         # Desert / sandstone small boulders: clean PlainSandstone
         if cur_tex_low == "crossbedded_sandstone_dif.dds":
             out_files["texture map"] = SANDSTONE_CLEAN_DIF
             out_files["normal map"] = SANDSTONE_CLEAN_NML
-            return out_files, 0.80, 0.10
-        # Dark contour stones, AkakusDark, ManyDark DUNES: brighter non-striped warm dark stone
-        out_files["texture map"] = MED_DARK_ROCK_DIF
+            return out_files, 0.82, 0.10
+        # Dark contour stones, AkakusDark, ManyDark DUNES: real-grain weathered stone (replaces flat Road_NewTex_Stones02)
+        out_files["texture map"] = SCARRED_ROCK_DIF
         out_files["normal map"] = SCARRED_ROCK_NML
-        return out_files, 0.85, 0.10
+        return out_files, 0.90, 0.10
 
     # Fallback for any legacy rock mesh
     if not cur_tex_low:

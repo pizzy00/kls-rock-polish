@@ -13,8 +13,8 @@ OUT_MOD = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish\out\Kls
 QA_PNG = Path(r"C:\Users\PatrickMcKee\Documents\Dev-Fun\kls-rock-polish\rock_polish_qa.png")
 
 SAMPLES = [
-    ("Bouldersmall15.mesh", "Road_NewTex_Stones02_DIF.dds", "ScarredRock_NML.dds", 0.85),
-    ("Bouldersmall21.mesh", "Road_NewTex_Stones02_DIF.dds", "ScarredRock_NML.dds", 0.85),
+    ("Bouldersmall15.mesh", "ScarredRock_DIF.dds", "ScarredRock_NML.dds", 0.90),
+    ("Bouldersmall21.mesh", "ScarredRock_DIF.dds", "ScarredRock_NML.dds", 0.90),
     ("Boulder01.mesh", "Landtexture_Rocksurface01_DIF.dds", "ScarredRock_NML.dds", 0.88),
     ("Boulder04.mesh", "Landtexture_Rocksurface01_DIF.dds", "ScarredRock_NML.dds", 0.88),
     ("Boulderbig08.mesh", "ScarredRock_DIF.dds", "ScarredRock_NML.dds", 0.95),

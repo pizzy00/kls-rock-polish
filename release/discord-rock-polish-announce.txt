@@ -1,9 +1,11 @@
-**TimeLight Rock & Boulder Polish v1.0.2** is live for **both stock Kenshi and MeitouClient**!
+**TimeLight Rock & Boulder Polish v1.0.3 [Kenshi & MeitouClient]** is live!
 
-What's tuned in v1.0.2 (more community feedback):
-- **Fixed bright white rocks sticking out around Hiver Villages & grassy biomes:** Corrected `white-inGrass01 (Brown - sub rocks)` to warm earthy brown stone, replaced bright chalky `Whitestone_Floor` on `white-inGrass02..04` with muted weathered grey `ScarredRock` + smooth stone normals, and shifted `FlatSlab01..06` from bright light-grey to warm earthy sandstone (`Landtexture_Rocksurface01` + `Bedded_Sandstone` normals).
-- **Brighter non-striped dark desert boulders (Squin / Stenn Desert / Dunes):** Lifted dark small rocks and dune boulders to brighter warm weathered stone (`Road_NewTex_Stones02` + `ScarredRock` normals) with zero dark grid lines so they blend naturally on pale sand.
-- **Same ~1.01x vanilla poly count (`3,112 -> 3,140` total tris across all 40 meshes):** 152 KB zip, 0 MB extra texture VRAM, drop-in save-compatible update.
+What's improved in v1.0.3:
+- **Real diffuse stone grain on dark/contour/dune small boulders:** Replaced nearly flat `Road_NewTex_Stones02_DIF` (`std = 6.6`) with real-grain, non-striped `ScarredRock_DIF` (`std = 24.5`) + `ScarredRock_NML` (`tile = 0.90`) so dark boulders stay visibly textured even in shade, fog, night lighting, and normal camera distances.
+- **Verified on MeitouClient 0.29.0 & stock Kenshi:** 40 smooth-normal UV meshes (`3,112 -> 3,140` total tris, ~1.01x vanilla), 84 `UV_MAPPED` material overrides, 152 KB zip, 0 MB extra texture VRAM, drop-in save-compatible update.
 
-Download (GitHub + zip + GPL-3.0 source): <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.2>
+**Beta / WIP & AI Disclosure:** Active work in progress (beta) and there may be bugs. Built with AI-assisted coding and tooling (full GPL-3.0 generator source on GitHub). Report bugs in the MeitouClient Modding Discord: <https://discord.gg/uz6HxCxSWx>
+
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3853244974>
+GitHub + zip + GPL-3.0 source: <https://github.com/pizzy00/kls-rock-polish/releases/tag/v1.0.3>
 More show mods: <https://beepistoostrong.com/mods.html>
